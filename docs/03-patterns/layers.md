@@ -89,10 +89,12 @@ slices/user/
 │   └── errors/
 │       └── userNotFound.error.ts
 ├── data/                        # Data layer
-│   ├── index.ts
-│   ├── user.gateway.ts          # Gateway implementation
+│   ├── user.gateway.ts          # Gateway implementation (Prisma and/or repositories + mapper)
 │   ├── user.mapper.ts
-│   └── user.repository.ts       # Optional: direct data access
+│   └── repositories/            # Optional: self-contained adapters, one folder each
+│       └── avatar/
+│           ├── avatar.repository.ts   # wraps an SDK; imports nothing from domain/
+│           └── avatar.types.ts        # its own types
 └── dtos/                        # Presentation layer (DTOs)
     ├── createUser.dto.ts
     └── userResponse.dto.ts
@@ -121,7 +123,7 @@ slices/user/
 ├── data/                        # Data layer
 │   ├── user.gateway.ts          # Gateway implementation (API calls)
 │   ├── user.mapper.ts
-│   └── user.repository.ts
+│   └── repositories/api/        # Generated SDK (do not edit)
 └── utils/
     └── user.utils.ts
 ```
@@ -338,11 +340,13 @@ export class UserNotFoundError extends BaseError {
 
 | File | Purpose |
 |------|---------|
-| `{slice}.gateway.ts` | Gateway implementation |
-| `{provider}.gateway.ts` | Provider-specific implementation |
-| `{slice}.mapper.ts` | Data transformation |
-| `{slice}.repository.ts` | Direct data access (optional) |
+| `{slice}.gateway.ts` | Gateway implementation — Prisma queries and/or repository calls, flat in `data/` |
+| `{provider}.gateway.ts` | Provider-specific implementation of the same contract (swapped in the module) |
+| `{slice}.mapper.ts` | Data transformation, flat in `data/` |
+| `repositories/{name}/{name}.repository.ts` | Self-contained adapter (SDK, API, file system) with its own `{name}.types.ts`; never a Prisma wrapper |
 | `mock.gateway.ts` | Mock for testing/development |
+
+`data/` has exactly one subfolder, `repositories/`, and each repository lives in its own folder inside it. There is no `data/gateways/` or `data/mappers/`; a `{slice}.repository.ts` over Prisma is a second repository layer and does not exist — Prisma is the repository ([Repository Pattern](./repository.md)). Restructuring an existing slice: [Refactor Workflow](../00-quickstart/refactor.md).
 
 ### Example: Gateway Implementation
 
@@ -668,7 +672,7 @@ async findAll(): Promise<IUserData[]> { ... }    // GOOD - domain type
 
 ## Related Patterns
 
-- [Gateway Pattern](./gateway-pattern/README.md) - External service abstraction
-- [Repository Pattern](./repository-pattern/README.md) - Simple data access
-- [Setup Slice](./setup-slice/README.md) - Infrastructure concerns
-- [Nested Slices](./nested-slices/README.md) - Complex domain organization
+- [Gateway Pattern](./gateway.md) - Data access behind a domain contract
+- [Repository Pattern](./repository.md) - Self-contained adapters under `data/repositories/`
+- [Setup Slices](../04-slices/setup.md) - Infrastructure concerns
+- [Refactor Workflow](../00-quickstart/refactor.md) - Bringing an existing slice to this layout

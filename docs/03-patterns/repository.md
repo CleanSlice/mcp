@@ -154,9 +154,9 @@ A repository can be copied to another project with **zero modifications**. It do
 
 Repositories can live in two places:
 
-### Option 1: Inside a Slice (`data/repositories/`)
+### Option 1: Inside a Slice (`data/repositories/{name}/`)
 
-For repositories specific to one feature:
+For repositories specific to one feature. One folder per repository; the repository class, its types and any private helpers (loaders, clients) live together in it. The slice's own gateway and mapper stay flat in `data/`, next to the `repositories/` folder — never under `data/gateways/` or `data/mappers/`:
 
 ```
 slices/knowledge/
@@ -531,8 +531,8 @@ A repository in such a set does not have to wrap an external service — a **pur
 
 ### Repository Requirements
 
-- [ ] Located in `data/repositories/` or separate slice
-- [ ] Named `{name}.repository.ts` (SINGULAR)
+- [ ] Located in its own folder `data/repositories/{name}/` (or a separate slice)
+- [ ] Named `{name}.repository.ts` (SINGULAR); not a flat file in `data/` or in `data/repositories/`
 - [ ] Class named `{Name}Repository`
 - [ ] Has own types file (`{name}.types.ts`)
 - [ ] NO imports from `domain/` or parent `data/` layers

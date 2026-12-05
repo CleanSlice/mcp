@@ -10,4 +10,4 @@ Use singular slice names, plural resource routes, camelCase DTO filenames, domai
 
 Use the project's target database for persistence tests; do not default to SQLite. Preserve unrelated edits. Report actual checks, failures and unverified integration gates. Complete the authorized task and stop; do not invent an endless review/implementation loop. Never infer permission to merge or deploy from passing tests.
 
-Read [Agent Quick Start](./get-started.md) for architecture references.
+Read [Agent Quick Start](./get-started.md) for architecture references. A request to refactor, restructure or clean up existing code follows the [Refactor Workflow](./refactor.md): same four stages, with an audit table and a move table as the plan and no behaviour change allowed.
