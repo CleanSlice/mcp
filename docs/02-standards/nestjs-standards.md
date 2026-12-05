@@ -65,8 +65,12 @@ slices/{slice}/
 │   ├── {entity}.gateway.ts   # Abstract gateway class
 │   └── {entity}.service.ts   # Optional service facade
 ├── data/
-│   ├── {entity}.gateway.ts   # Concrete gateway implementation
-│   └── {entity}.mapper.ts    # Data transformation
+│   ├── {entity}.gateway.ts   # Concrete gateway implementation (flat, not data/gateways/)
+│   ├── {entity}.mapper.ts    # Data transformation (flat, not data/mappers/)
+│   └── repositories/         # Only self-contained adapters, one folder each
+│       └── {name}/
+│           ├── {name}.repository.ts
+│           └── {name}.types.ts
 ├── dtos/
 │   ├── index.ts              # Barrel exports
 │   ├── {entity}.dto.ts       # Response DTO

@@ -88,7 +88,7 @@ export const TOOL_REPOSITORIES = Symbol('TOOL_REPOSITORIES');
 ```
 
 ```typescript
-// data/repositories/calculatorTool.repository.ts — self-contained, imports only @nestjs/common
+// data/repositories/calculatorTool/calculatorTool.repository.ts — own folder, imports only @nestjs/common
 @Injectable()
 export class CalculatorToolRepository {
   readonly name = 'calculator';

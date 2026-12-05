@@ -21,7 +21,7 @@ Use Pinia stores for state and Provider.vue as component entry. Implement API be
 
 ## When to Use
 
-Read these rules before planning or changing a slice. Search and read the task-relevant documents rather than inferring rules from adjacent code. An approved task authorizes its stated scope: do not repeatedly request approval between phases. Ask when a missing requirement or material scope change needs a decision; preserve explicit merge/deploy gates. See [Workflow](./phases.md).
+Read these rules before planning or changing a slice. Search and read the task-relevant documents rather than inferring rules from adjacent code. For restructuring existing code without behaviour change, follow the [Refactor Workflow](./refactor.md): audit against the canonical layout, move table in PLAN.md, one slice per commit, `check` + typecheck + tests as proof. An approved task authorizes its stated scope: do not repeatedly request approval between phases. Ask when a missing requirement or material scope change needs a decision; preserve explicit merge/deploy gates. See [Workflow](./phases.md).
 
 ## Checklist
 
@@ -43,5 +43,6 @@ Read these rules before planning or changing a slice. Search and read the task-r
 - [Migrations and evidence](../architecture/migrations-and-evidence.md)
 - [Gateway](../03-patterns/gateway.md) and [Repository](../03-patterns/repository.md)
 - [Identifier Standards](../02-standards/id-standards.md)
+- [Refactor Workflow](./refactor.md) — canonical `data/` layout and the smell → fix table
 
 These are general patterns, not a requirement to adopt any product's organization names, actor-link schema, billing provider or timeout values.
